@@ -1,5 +1,15 @@
+---
+import { late } from "astro:schema";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+
+import { getLangFromUrl} from '../utils/i18n';
+const lang = getLangFromUrl(Astro.url);
+// console.log(Astro.url);
+console.log(lang);
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -8,6 +18,17 @@
 		<title>Astro Basics</title>
 	</head>
 	<body>
+		<li>
+			<a href={`/${lang}/`}>
+				Inicio
+			  </a>
+		</li>
+		<li>
+			<a href={`/${lang}/about/`}>
+			  About
+			</a>
+		</li>
+		<LanguageSwitcher />
 		<slot />
 	</body>
 </html>

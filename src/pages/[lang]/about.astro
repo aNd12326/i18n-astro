@@ -1,0 +1,44 @@
+---
+import Welcome from "../../components/Welcome.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import LanguageSwitcher from "../../components/LanguageSwitcher.astro";
+import { loadTranslations, supportedLanguages } from "../../utils/i18n";
+
+export async function getStaticPaths() {
+    return supportedLanguages.map((lang) => ({
+        params: { lang },
+    }));
+}
+
+const { lang } = Astro.params as { lang: string };
+
+// Cargar traducciones para esta página
+const translations = await loadTranslations(lang, "about");
+
+// También podrías tener contenido en una colección
+// const pageContent = await getCollection('pages', (entry) => {
+//   return entry.id.startsWith(`${lang}/about`);
+// });
+---
+
+<Layout lang={lang}>
+    <!-- <header>
+        <nav>
+          <a href={`/${lang}`}>{translations.nav.home}</a>
+          <a href={`/${lang}/about`}>{translations.nav.about}</a>
+          <a href={`/${lang}/contact`}>{translations.nav.contact}</a>
+        </nav>
+        <LanguageSwitcher currentPath={Astro.url.pathname} showNames={true} />
+      </header>
+      
+      <main>
+        <h1>{translations.title}</h1>
+        <p>{translations.intro}</p>
+        
+        <section>
+          <h2>{translations.team.title}</h2>
+          <p>{translations.team.description}</p>
+        </section>
+      </main> -->
+</Layout>

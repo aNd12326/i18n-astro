@@ -1,0 +1,69 @@
+---
+import { getLanguageAlternates, supportedLanguages } from "../utils/i18n";
+
+interface Props {
+    currentPath?: string;
+    showNames?: boolean;
+}
+
+const { currentPath = Astro.url.pathname, showNames = false } = Astro.props;
+
+// Obtener alternativas de idioma
+const alternates = getLanguageAlternates(currentPath);
+
+// Mapeo de nombres de idiomas (para mostrar texto completo si es necesario)
+
+interface LanguageNamesProps {
+    [key: string]: string; // Firma de índice: clave de tipo string y valor de tipo string
+}
+
+const languageNames: LanguageNamesProps = {
+    en: "English",
+    br: "Português",
+    es: "Español",
+};
+
+// Determinar idioma actual
+const currentLang = currentPath.split("/").filter(Boolean)[0] || "es";
+---
+
+<div class="language-switcher">
+    <ul>
+        {
+            supportedLanguages.map((lang) => (
+                <li class={lang === currentLang ? "active" : ""}>
+                    <a
+                        href={
+                            lang === currentLang
+                                ? "#"
+                                : alternates[lang] || `/${lang}`
+                        }
+                        hreflang={lang}
+                        aria-current={lang === currentLang ? "page" : undefined}
+                    >
+                        {showNames ? languageNames[lang] : lang.toUpperCase()}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</div>
+
+<style>
+    .language-switcher {
+        display: inline-block;
+    }
+
+    .language-switcher ul {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 0.5rem;
+    }
+
+    .language-switcher li.active a {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+</style>

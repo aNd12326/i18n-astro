@@ -1,0 +1,74 @@
+---
+import Welcome from "../../components/Welcome.astro";
+import Layout from "../../layouts/Layout.astro";
+
+// Definir los idiomas soportados
+export function getStaticPaths() {
+    const supportedLangs = ["en", "br", "es"];
+
+    return supportedLangs.map((lang) => ({
+        params: { lang },
+    }));
+}
+
+// Obtener el idioma actual
+const { lang } = Astro.params;
+
+// Diccionario de traducciones
+const translations : { [key: string]: { title: string, content: string } }  = {
+    en: {
+        title: "Home",
+        content: "Welcome to our About page in English",
+    },
+    br: {
+        title: "Bem-vindo Casa",
+        content: "Bem-vindo Csa Português",
+    },
+    es: {
+        title: "Inicio",
+        content: "Bienvenido a nuestra página de Incio en Español",
+    },
+};
+
+// Obtener las traducciones para el idioma actual
+const { title, content } = translations[lang] || translations["en"];
+
+// Función para cambiar de idioma manteniendo la página actual
+function getLanguageAlternates(currentPath: string, currentLang: string) {
+    const supportedLangs: string[] = ["en", "br", "es"];
+    const alternates: { [key: string]: string } = {};
+
+    supportedLangs.forEach((lang) => {
+        if (lang !== currentLang) {
+            // Reemplazar el prefijo de idioma
+            const alternatePath = currentPath.replace(
+                `/${currentLang}/`,
+                `/${lang}/`,
+            );
+            alternates[lang] = alternatePath;
+        }
+    });
+
+    return alternates;
+}
+
+const languageAlternates = getLanguageAlternates(Astro.url.pathname, lang);
+---
+
+<Layout>
+    <main>
+        <h1>{title}</h1>
+        <p>{content}</p>
+
+        {/* Selector de idiomas */}
+        <!-- <nav>
+            {
+                Object.entries(languageAlternates).map(([language, path]) => (
+                    <a href={path} hreflang={language}>
+                        {language.toUpperCase()}
+                    </a>
+                ))
+            }
+        </nav> -->
+    </main>
+</Layout>
